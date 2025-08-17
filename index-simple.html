@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anagram Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🔤 Anagram Generator</h1>
+            <p>Transform words and phrases into creative anagrams</p>
+        </header>
+
+        <div class="input-section">
+            <div class="input-group">
+                <label for="inputText">Enter letters, words, or phrase:</label>
+                <input type="text" id="inputText" placeholder="e.g., Donald and Melania Trump" maxlength="100">
+            </div>
+
+            <div class="input-group">
+                <label for="themeInput">Theme (optional):</label>
+                <input type="text" id="themeInput" placeholder="e.g., old person, girls, politics" maxlength="50">
+            </div>
+
+            <button id="generateBtn" class="generate-btn">Generate Anagrams</button>
+        </div>
+
+        <div class="output-section">
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Generating anagrams...</p>
+            </div>
+
+            <div class="results" id="results" style="display: none;">
+                <h3>Generated Anagrams:</h3>
+                <div class="anagram-list" id="anagramList"></div>
+            </div>
+
+            <div class="no-results" id="noResults" style="display: none;">
+                <p>No anagrams found. Try a different input or theme.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Using simplified script for better reliability -->
+    <script src="simple-script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anagram Generator Debug</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .debug { background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .error { background: #ffebee; color: #c62828; }
+        .success { background: #e8f5e9; color: #2e7d32; }
+    </style>
+</head>
+<body>
+    <h1>Anagram Generator Debug</h1>
+    
+    <div class="debug">
+        <h3>Testing Basic Functionality</h3>
+        <button onclick="testBasics()">Test Basic Functions</button>
+        <div id="basicTest"></div>
+    </div>
+
+    <div class="debug">
+        <h3>Test Known Anagram</h3>
+        <button onclick="testKnownAnagram()">Test "Britney Spears"</button>
+        <div id="knownTest"></div>
+    </div>
+
+    <div class="debug">
+        <h3>Console Logs</h3>
+        <p>Open browser console (F12) to see detailed logs</p>
+    </div>
+
+    <script>
+        // Test if scripts are loading
+        console.log('Debug script loaded');
+        
+        function testBasics() {
+            const output = document.getElementById('basicTest');
+            let results = [];
+            
+            try {
+                // Test if WORD_DICTIONARY exists
+                if (typeof WORD_DICTIONARY !== 'undefined') {
+                    results.push(`✅ WORD_DICTIONARY loaded with ${WORD_DICTIONARY.size} words`);
+                } else {
+                    results.push('❌ WORD_DICTIONARY not found');
+                }
+                
+                // Test if AnagramGenerator class exists
+                if (typeof AnagramGenerator !== 'undefined') {
+                    results.push('✅ AnagramGenerator class found');
+                    
+                    // Try to create instance
+                    const generator = new AnagramGenerator();
+                    results.push('✅ AnagramGenerator instance created');
+                    
+                    // Test normalize function
+                    const normalized = generator.normalizeText('Hello World!');
+                    results.push(`✅ Normalize test: "Hello World!" → "${normalized}"`);
+                    
+                } else {
+                    results.push('❌ AnagramGenerator class not found');
+                }
+                
+            } catch (error) {
+                results.push(`❌ Error: ${error.message}`);
+                console.error('Test error:', error);
+            }
+            
+            output.innerHTML = results.map(r => `<div class="${r.startsWith('✅') ? 'success' : 'error'}">${r}</div>`).join('');
+        }
+        
+        function testKnownAnagram() {
+            const output = document.getElementById('knownTest');
+            
+            try {
+                if (typeof AnagramGenerator !== 'undefined') {
+                    const generator = new AnagramGenerator();
+                    const knownAnagrams = generator.getKnownAnagrams('Britney Spears', '');
+                    
+                    if (knownAnagrams.length > 0) {
+                        output.innerHTML = `<div class="success">✅ Found: "${knownAnagrams[0].text}"</div>`;
+                    } else {
+                        output.innerHTML = '<div class="error">❌ No known anagrams found</div>';
+                    }
+                } else {
+                    output.innerHTML = '<div class="error">❌ AnagramGenerator not available</div>';
+                }
+            } catch (error) {
+                output.innerHTML = `<div class="error">❌ Error: ${error.message}</div>`;
+                console.error('Known anagram test error:', error);
+            }
+        }
+        
+        // Auto-run basic test when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOM loaded, running auto-test');
+            setTimeout(testBasics, 100);
+        });
+    </script>
+    
+    <!-- Load the same scripts as main app -->
+    <script src="words.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
